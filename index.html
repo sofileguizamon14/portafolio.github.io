@@ -347,10 +347,16 @@
           display: flex;
           align-items: center;
           justify-content: center;
-          text-align: center;
+          text-align: left;
           position: relative;
           overflow: hidden;
           padding: 8rem var(--container-px) 4rem;
+          background: linear-gradient(
+            125deg,
+            #fbfaff 0%,
+            #ffffff 48%,
+            #f3edff 100%
+          );
         }
 
         /* Patrón de puntos de fondo */
@@ -364,13 +370,14 @@
             transparent 1px
           );
           background-size: 36px 36px;
+          opacity: 0.55;
           mask-image: radial-gradient(
-            ellipse 80% 80% at 50% 50%,
+            ellipse 85% 85% at 50% 50%,
             black 40%,
             transparent 100%
           );
           -webkit-mask-image: radial-gradient(
-            ellipse 80% 80% at 50% 50%,
+            ellipse 85% 85% at 50% 50%,
             black 40%,
             transparent 100%
           );
@@ -381,23 +388,100 @@
         #hero::after {
           content: "";
           position: absolute;
-          top: -20%;
-          left: 50%;
-          transform: translateX(-50%);
-          width: 800px;
-          height: 500px;
+          top: 0;
+          right: -10%;
+          width: clamp(420px, 55vw, 760px);
+          height: 650px;
           background: radial-gradient(
             ellipse,
-            rgba(124, 58, 237, 0.12) 0%,
-            transparent 70%
+            rgba(124, 58, 237, 0.18) 0%,
+            transparent 68%
           );
           pointer-events: none;
         }
 
-        .hero-content {
+        .hero-layout {
+          width: 100%;
+          max-width: var(--max-w);
+          margin: 0 auto;
+          display: grid;
+          grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+          align-items: center;
+          gap: clamp(2rem, 6vw, 5rem);
           position: relative;
           z-index: 1;
-          max-width: 780px;
+        }
+
+        .hero-content {
+          position: relative;
+          max-width: 660px;
+        }
+
+        .hero-visual {
+          position: relative;
+          display: grid;
+          place-items: center;
+          min-height: clamp(360px, 42vw, 540px);
+        }
+
+        .hero-orbit {
+          position: absolute;
+          width: min(94%, 440px);
+          aspect-ratio: 1;
+          border: 1px solid rgba(124, 58, 237, 0.18);
+          border-radius: 50%;
+          transform: rotate(-18deg) scaleY(0.7);
+        }
+
+        .hero-orbit::before {
+          content: "";
+          position: absolute;
+          inset: 9%;
+          border: 1px dashed rgba(124, 58, 237, 0.18);
+          border-radius: 50%;
+        }
+
+        .hero-photo {
+          position: relative;
+          z-index: 1;
+          width: clamp(240px, 30vw, 360px);
+          aspect-ratio: 4 / 5;
+          object-fit: cover;
+          border: 8px solid rgba(255, 255, 255, 0.92);
+          border-radius: 46% 46% 24px 24px;
+          box-shadow: 0 28px 70px rgba(58, 37, 99, 0.2);
+        }
+
+        .hero-tool-tag {
+          position: absolute;
+          z-index: 2;
+          display: inline-flex;
+          align-items: center;
+          gap: 0.55rem;
+          padding: 0.8rem 1rem;
+          border: 1px solid rgba(124, 58, 237, 0.12);
+          border-radius: 14px;
+          background: rgba(255, 255, 255, 0.94);
+          box-shadow: 0 12px 32px rgba(58, 37, 99, 0.12);
+          color: var(--text-soft);
+          font-size: 0.84rem;
+          font-weight: 700;
+          backdrop-filter: blur(8px);
+          -webkit-backdrop-filter: blur(8px);
+        }
+
+        .hero-tool-tag i {
+          color: var(--accent);
+        }
+
+        .hero-tool-tag-python {
+          left: 0;
+          bottom: 14%;
+        }
+
+        .hero-tool-tag-powerbi {
+          right: 0;
+          top: 14%;
         }
 
         /* Badge "Disponible" */
@@ -470,8 +554,8 @@
         .hero-bio {
           font-size: 1.05rem;
           color: var(--text-soft);
-          max-width: 560px;
-          margin: 0 auto 2.5rem;
+          max-width: 540px;
+          margin: 0 0 2.5rem;
           animation: fadeUp 0.7s 0.3s ease both;
         }
 
@@ -489,7 +573,7 @@
         .hero-cta {
           display: flex;
           align-items: center;
-          justify-content: center;
+          justify-content: flex-start;
           gap: 1rem;
           flex-wrap: wrap;
           animation: fadeUp 0.7s 0.4s ease both;
@@ -1221,6 +1305,27 @@
          RESPONSIVE — TABLET
       ========================================================== */
         @media (max-width: 900px) {
+          .hero-layout {
+            grid-template-columns: minmax(0, 1fr) minmax(230px, 0.72fr);
+            gap: 2rem;
+          }
+
+          .hero-name {
+            font-size: clamp(2.8rem, 6.5vw, 4.5rem);
+          }
+
+          .hero-photo {
+            width: min(100%, 300px);
+          }
+
+          .hero-tool-tag-python {
+            left: -0.5rem;
+          }
+
+          .hero-tool-tag-powerbi {
+            right: -0.5rem;
+          }
+
           .about-grid {
             grid-template-columns: 1fr;
             gap: 3rem;
@@ -1246,6 +1351,54 @@
         @media (max-width: 640px) {
           :root {
             --section-py: 5rem;
+          }
+
+          #hero {
+            min-height: auto;
+            padding: 7.5rem var(--container-px) 4rem;
+            text-align: center;
+          }
+
+          .hero-layout {
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+          }
+
+          .hero-content {
+            margin: 0 auto;
+          }
+
+          .hero-name {
+            font-size: clamp(2.8rem, 12vw, 4rem);
+          }
+
+          .hero-bio {
+            margin: 0 auto 2rem;
+          }
+
+          .hero-cta {
+            justify-content: center;
+          }
+
+          .hero-visual {
+            min-height: 340px;
+          }
+
+          .hero-photo {
+            width: min(72vw, 270px);
+          }
+
+          .hero-tool-tag {
+            padding: 0.65rem 0.8rem;
+            font-size: 0.76rem;
+          }
+
+          .hero-tool-tag-python {
+            left: 0;
+          }
+
+          .hero-tool-tag-powerbi {
+            right: 0;
           }
 
           .nav-links {
@@ -1329,34 +1482,53 @@
        SECCIÓN: HERO
   ============================================================ -->
     <section id="hero" aria-label="Portada">
-      <div class="hero-content">
-        <div class="hero-badge">
-          <span class="badge-dot" aria-hidden="true"></span>
-          Disponible para proyectos
+      <div class="hero-layout">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            Disponible para proyectos
+          </div>
+
+          <h1 class="hero-name">Laura Sofia Gutierrez</h1>
+
+          <!-- TODO: Reemplazar con tu título profesional -->
+          <p class="hero-title">Analista de Datos</p>
+
+          <!-- TODO: Reemplazar con tu párrafo de bienvenida -->
+          <p class="hero-bio">
+            Bienvenida/o a mi portafolio. Aquí encontrarás una selección de mis
+            proyectos y habilidades en análisis de datos, visualización y
+            storytelling con datos.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#proyectos" class="btn btn-primary">
+              <i class="fa-solid fa-chart-bar" aria-hidden="true"></i>
+              Ver proyectos
+            </a>
+            <a href="#contacto" class="btn btn-outline">
+              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+              Contacto
+            </a>
+          </div>
         </div>
 
-        <h1 class="hero-name">Laura Sofia Gutierrez</h1>
-
-        <!-- TODO: Reemplazar con tu título profesional -->
-        <p class="hero-title">Analista de Datos</p>
-
-        <!-- TODO: Reemplazar con tu párrafo de bienvenida -->
-        <p class="hero-bio">
-          Bienvenida/o a mi portafolio. Aquí encontrarás una selección de mis
-          proyectos y habilidades en análisis de datos, visualización y
-          storytelling con datos.
-        </p>
-
-        <div class="hero-cta">
-          <a href="#proyectos" class="btn btn-primary">
-            <i class="fa-solid fa-chart-bar" aria-hidden="true"></i>
-            Ver proyectos
-          </a>
-          <a href="#contacto" class="btn btn-outline">
-            <i class="fa-regular fa-envelope" aria-hidden="true"></i>
-            Contacto
-          </a>
-        </div>
+        <figure class="hero-visual">
+          <div class="hero-orbit" aria-hidden="true"></div>
+          <img
+            src="foto-sofi.png"
+            alt="Laura Sofia Gutierrez"
+            class="hero-photo"
+          />
+          <div class="hero-tool-tag hero-tool-tag-python">
+            <i class="fa-brands fa-python" aria-hidden="true"></i>
+            Python · SQL
+          </div>
+          <div class="hero-tool-tag hero-tool-tag-powerbi">
+            <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
+            Power BI
+          </div>
+        </figure>
       </div>
     </section>
 
@@ -1976,6 +2148,760 @@
               <div class="project-actions">
                 <a
                   href="https://github.com/sofileguizamon14/Proyecto-5-Movilidad-urbana-y-productividad-economica"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-project btn-project-primary"
+                  aria-label="Ver repositorio del proyecto en GitHub"
+                >
+                  <i class="fa-brands fa-github" aria-hidden="true"></i>
+                  Ver repositorio
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ======================================================
+             PROYECTO 6: Análisis de una empresa de telecomunicaciones
+        ====================================================== -->
+          <article
+            class="project-card reveal reveal-delay-3"
+            aria-label="Proyecto: Análisis de una empresa de telecomunicaciones"
+          >
+            <div class="project-header">
+              <img
+                src="captura_proyecto_6.png"
+                alt="Captura del proyecto de análisis de una empresa de telecomunicaciones"
+              />
+            </div>
+
+            <div class="project-body">
+              <div
+                class="project-stack"
+                role="list"
+                aria-label="Herramientas utilizadas"
+              >
+                <span class="stack-badge" role="listitem">Python</span>
+                <span class="stack-badge" role="listitem"
+                  >Jupyter Notebook</span
+                >
+                <span class="stack-badge" role="listitem">Pandas</span>
+                <span class="stack-badge" role="listitem">NumPy</span>
+                <span class="stack-badge" role="listitem">Matplotlib</span>
+                <span class="stack-badge" role="listitem">Seaborn</span>
+                <span class="stack-badge" role="listitem">EDA</span>
+              </div>
+
+              <h3 class="project-title">
+                Análisis de una empresa de telecomunicaciones
+              </h3>
+
+              <div>
+                <p class="project-section-label">Contexto</p>
+                <p class="project-text">
+                  ConnectaTel, empresa de telecomunicaciones con operaciones en
+                  México y Colombia, necesitaba comprender cómo sus clientes
+                  utilizan los servicios móviles de llamadas y mensajes. El
+                  objetivo fue identificar patrones de consumo, comportamientos
+                  atípicos y segmentos con necesidades diferenciadas para
+                  generar oportunidades de mejora en la oferta comercial.
+                </p>
+              </div>
+
+              <div>
+                <p class="project-section-label">Análisis realizado</p>
+                <ul class="project-bullets" role="list">
+                  <li>
+                    <strong>Integración de datos:</strong> combinación de tres
+                    fuentes: planes, clientes y registros de uso.
+                  </li>
+                  <li>
+                    <strong>Calidad de datos:</strong> identificación y
+                    tratamiento de valores nulos, datos inconsistentes, valores
+                    sentinela y fechas fuera de rango.
+                  </li>
+                  <li>
+                    <strong>Limpieza y preparación:</strong> estandarización de
+                    variables, conversión de tipos de datos y organización de
+                    las bases para el análisis.
+                  </li>
+                  <li>
+                    <strong>Análisis estadístico:</strong> cálculo de medidas
+                    descriptivas para comprender el comportamiento de llamadas,
+                    mensajes y características de los clientes.
+                  </li>
+                  <li>
+                    <strong>Detección de outliers:</strong> utilización de
+                    histogramas y diagramas de caja (boxplots) para identificar
+                    valores extremos y posibles comportamientos atípicos.
+                  </li>
+                  <li>
+                    <strong>Segmentación de clientes:</strong> clasificación
+                    según grupos de edad, nivel de uso y plan contratado.
+                  </li>
+                  <li>
+                    <strong>Análisis ejecutivo:</strong> identificación de
+                    patrones de consumo y oportunidades comerciales
+                    relacionadas con la optimización de planes, upselling y
+                    retención de clientes.
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <p class="project-section-label">Conclusión</p>
+                <p class="project-text">
+                  El proyecto permitió transformar diferentes fuentes de
+                  información en una visión estructurada del comportamiento de
+                  los clientes. Se aplicaron técnicas de limpieza, análisis
+                  estadístico, visualización y segmentación para identificar
+                  diferencias en los patrones de consumo y generar información
+                  útil para orientar decisiones comerciales.
+                </p>
+              </div>
+
+              <div>
+                <p class="project-section-label">Habilidades desarrolladas</p>
+                <ul class="project-bullets" role="list">
+                  <li>Limpieza y preparación de datos.</li>
+                  <li>Análisis exploratorio de datos (EDA).</li>
+                  <li>Estadística descriptiva.</li>
+                  <li>Detección de valores atípicos.</li>
+                  <li>Segmentación de clientes.</li>
+                  <li>Visualización de datos.</li>
+                  <li>Comunicación de insights de negocio.</li>
+                </ul>
+              </div>
+
+              <div class="project-actions">
+                <a
+                  href="https://github.com/sofileguizamon14/Proyecto-6-An-lisis-de-una-empresa-de-telecomunicaciones"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-project btn-project-primary"
+                  aria-label="Ver repositorio del proyecto en GitHub"
+                >
+                  <i class="fa-brands fa-github" aria-hidden="true"></i>
+                  Ver repositorio
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ======================================================
+             PROYECTO 7: Comportamiento del cliente y generación de ingresos en e-commerce
+        ====================================================== -->
+          <article
+            class="project-card reveal reveal-delay-3"
+            aria-label="Proyecto: Comportamiento del cliente y generación de ingresos en e-commerce"
+          >
+            <div class="project-header">
+              <img
+                src="captura_proyecto_7.png"
+                alt="Captura del proyecto Comportamiento del cliente y generación de ingresos en e-commerce"
+              />
+            </div>
+
+            <div class="project-body">
+              <div
+                class="project-stack"
+                role="list"
+                aria-label="Stack tecnológico"
+              >
+                <span class="stack-badge" role="listitem">Python</span>
+                <span class="stack-badge" role="listitem">pandas</span>
+                <span class="stack-badge" role="listitem">numpy</span>
+                <span class="stack-badge" role="listitem">matplotlib</span>
+                <span class="stack-badge" role="listitem">seaborn</span>
+                <span class="stack-badge" role="listitem">EDA</span>
+                <span class="stack-badge" role="listitem">Correlaciones</span>
+              </div>
+
+              <h3 class="project-title">
+                Comportamiento del cliente y generación de ingresos en e-commerce
+              </h3>
+
+              <div>
+                <p class="project-section-label">Contexto</p>
+                <p class="project-text">
+                  Analizar los factores del comportamiento de los clientes de
+                  NovaRetail+, plataforma de comercio electrónico en
+                  Latinoamérica, para identificar cuáles presentan mayor
+                  asociación con los ingresos generados durante 2024 y aportar
+                  información para las estrategias de crecimiento y retención.
+                </p>
+              </div>
+
+              <div>
+                <p class="project-section-label">Análisis</p>
+                <p class="project-text">
+                  Para este proyecto se analizó un dataset de 15.000 clientes
+                  que contiene información demográfica, comportamiento de
+                  compra, visitas mensuales, satisfacción, membresía premium,
+                  abandono y generación de ingresos.
+                </p>
+                <p class="project-text" style="margin-top: 0.75rem">
+                  El proceso inició con la exploración y preparación de los
+                  datos, revisando su estructura, tipos de variables, valores
+                  faltantes y posibles inconsistencias. Posteriormente, se
+                  realizó un análisis exploratorio mediante gráficos de
+                  dispersión y mapas de calor (Heatmaps) para identificar
+                  patrones y relaciones entre las variables.
+                </p>
+                <p class="project-text" style="margin-top: 0.75rem">
+                  Se aplicaron diferentes técnicas estadísticas de correlación,
+                  incluyendo Pearson, Spearman, correlación punto-biserial y V
+                  de Cramér, seleccionadas según la naturaleza de las variables.
+                  Esto permitió evaluar relaciones lineales, monotónicas y
+                  asociaciones entre variables numéricas, binarias y
+                  categóricas.
+                </p>
+                <p class="project-text" style="margin-top: 0.75rem">
+                  El proyecto fue desarrollado en Jupyter Notebook utilizando
+                  Python y librerías como pandas, numpy, matplotlib y seaborn
+                  para la preparación, análisis estadístico y visualización de
+                  los datos.
+                </p>
+                <p class="project-text" style="margin-top: 0.75rem">
+                  Finalmente, se elaboró un reporte ejecutivo con la
+                  interpretación de los resultados, implicaciones para el
+                  negocio, limitaciones del análisis y oportunidades para
+                  futuras estrategias de crecimiento y retención.
+                </p>
+              </div>
+
+              <div>
+                <p class="project-section-label">Conclusiones principales</p>
+                <ul class="project-bullets" role="list">
+                  <li>
+                    Evaluación de los factores del comportamiento del cliente
+                    con mayor asociación con los ingresos generados.
+                  </li>
+                  <li>
+                    Identificación de patrones y relaciones entre actividad de
+                    compra, satisfacción, fidelización y valor económico.
+                  </li>
+                  <li>
+                    Generación de información estadística para orientar futuras
+                    estrategias comerciales, teniendo en cuenta que las
+                    correlaciones no implican causalidad.
+                  </li>
+                </ul>
+              </div>
+
+              <div class="project-actions">
+                <a
+                  href="https://github.com/sofileguizamon14/Proyecto-7-NovaRetail-"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-project btn-project-primary"
+                  aria-label="Ver repositorio del proyecto en GitHub"
+                >
+                  <i class="fa-brands fa-github" aria-hidden="true"></i>
+                  Ver repositorio
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ======================================================
+             PROYECTO 8: Experimentación A/B y optimización de conversión en e-commerce
+        ====================================================== -->
+          <article
+            class="project-card reveal reveal-delay-1"
+            aria-label="Proyecto: Experimentación A/B y optimización de conversión en e-commerce"
+          >
+            <div class="project-header">
+              <img
+                src="captura_proyecto_8.png"
+                alt="Captura del proyecto Experimentación A/B y optimización de conversión en e-commerce"
+              />
+            </div>
+
+            <div class="project-body">
+              <div
+                class="project-stack"
+                role="list"
+                aria-label="Stack tecnológico"
+              >
+                <span class="stack-badge" role="listitem">Python</span>
+                <span class="stack-badge" role="listitem">pandas</span>
+                <span class="stack-badge" role="listitem">numpy</span>
+                <span class="stack-badge" role="listitem">scipy</span>
+                <span class="stack-badge" role="listitem">matplotlib</span>
+                <span class="stack-badge" role="listitem">seaborn</span>
+                <span class="stack-badge" role="listitem">Pruebas A/B</span>
+              </div>
+
+              <h3 class="project-title">
+                Experimentación A/B y optimización de conversión en e-commerce
+              </h3>
+
+              <div>
+                <p class="project-section-label">Contexto</p>
+                <p class="project-text">
+                  Evaluar el desempeño de dos versiones de una página de inicio
+                  (landing page) de una empresa de comercio electrónico para
+                  determinar cuál presenta mejores resultados en conversión y
+                  generación de valor económico, mediante un experimento A/B y
+                  pruebas de hipótesis estadísticas.
+                </p>
+              </div>
+
+              <div>
+                <p class="project-section-label">Análisis</p>
+                <p class="project-text">
+                  Para este proyecto se analizó un dataset de usuarios
+                  expuestos a dos versiones de una landing page (A y B), que
+                  contiene información sobre conversión, gasto, región,
+                  dispositivo, fuente de tráfico y tipo de usuario.
+                </p>
+                <p class="project-text" style="margin-top: 0.75rem">
+                  El proceso inició con la exploración y validación de los
+                  datos, revisando su estructura, calidad y distribución entre
+                  los grupos experimentales. Posteriormente, se calcularon y
+                  compararon las principales métricas de negocio: tasa de
+                  conversión y gasto promedio por usuario convertido.
+                </p>
+                <p class="project-text" style="margin-top: 0.75rem">
+                  Se formularon hipótesis estadísticas y se aplicaron pruebas
+                  de significancia para evaluar las diferencias entre ambas
+                  versiones. Adicionalmente, se analizaron las tasas de
+                  conversión según la fuente de tráfico y el tipo de usuario,
+                  con el propósito de identificar posibles diferencias de
+                  comportamiento entre segmentos.
+                </p>
+                <p class="project-text" style="margin-top: 0.75rem">
+                  El proyecto fue desarrollado en Jupyter Notebook utilizando
+                  Python y librerías como pandas, numpy, scipy, matplotlib y
+                  seaborn para la preparación, análisis estadístico y
+                  visualización de los datos.
+                </p>
+                <p class="project-text" style="margin-top: 0.75rem">
+                  Finalmente, se integraron los resultados en un análisis
+                  orientado a la toma de decisiones, considerando la evidencia
+                  estadística, las métricas comerciales y las limitaciones del
+                  experimento.
+                </p>
+              </div>
+
+              <div>
+                <p class="project-section-label">Conclusiones principales</p>
+                <ul class="project-bullets" role="list">
+                  <li>
+                    Evaluación estadística del desempeño de las versiones A y B
+                    en términos de conversión y gasto promedio.
+                  </li>
+                  <li>
+                    Identificación de diferencias en el comportamiento de los
+                    usuarios según su fuente de tráfico y tipo de usuario.
+                  </li>
+                  <li>
+                    Generación de recomendaciones basadas en evidencia para
+                    optimizar la conversión y las estrategias de marketing
+                    digital.
+                  </li>
+                </ul>
+              </div>
+
+              <div class="project-actions">
+                <a
+                  href="https://github.com/sofileguizamon14/Proyecto-8-Validando-hipotesis-de-negocio-con-pruebas-estadisticas"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-project btn-project-primary"
+                  aria-label="Ver repositorio del proyecto en GitHub"
+                >
+                  <i class="fa-brands fa-github" aria-hidden="true"></i>
+                  Ver repositorio
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ======================================================
+             PROYECTO 9: Business Intelligence y análisis de desempeño comercial en retail
+        ====================================================== -->
+          <article
+            class="project-card reveal reveal-delay-2"
+            aria-label="Proyecto: Business Intelligence y análisis de desempeño comercial en retail"
+          >
+            <div class="project-header">
+              <img
+                src="captura_proyecto_9.png"
+                alt="Captura del proyecto Business Intelligence y análisis de desempeño comercial en retail"
+              />
+            </div>
+
+            <div class="project-body">
+              <div
+                class="project-stack"
+                role="list"
+                aria-label="Stack tecnológico"
+              >
+                <span class="stack-badge" role="listitem"
+                  >Business Intelligence</span
+                >
+                <span class="stack-badge" role="listitem"
+                  >Dashboard interactivo</span
+                >
+                <span class="stack-badge" role="listitem">KPIs</span>
+                <span class="stack-badge" role="listitem">Retail</span>
+                <span class="stack-badge" role="listitem">SQCA</span>
+              </div>
+
+              <h3 class="project-title">
+                Business Intelligence y análisis de desempeño comercial en
+                retail
+              </h3>
+
+              <div>
+                <p class="project-section-label">Contexto</p>
+                <p class="project-text">
+                  Desarrollar un dashboard interactivo para Andes Retail Group,
+                  empresa de retail con operaciones en Perú, Chile y Colombia,
+                  con el propósito de analizar el desempeño comercial durante
+                  2024–2025 e identificar oportunidades de mejora en ventas,
+                  rentabilidad y comportamiento de clientes.
+                </p>
+              </div>
+
+              <div>
+                <p class="project-section-label">Análisis</p>
+                <p class="project-text">
+                  Para este proyecto se trabajó con un dataset transaccional
+                  que contiene información de pedidos, clientes, categorías de
+                  productos, ubicación geográfica, unidades vendidas, ingresos
+                  y costos.
+                </p>
+                <p class="project-text" style="margin-top: 0.75rem">
+                  El proceso inició con la conexión, exploración y preparación
+                  de los datos, validando los tipos de variables y la
+                  consistencia de la información. Posteriormente, se definieron
+                  indicadores clave de desempeño (KPI) para evaluar los
+                  ingresos, costos, ganancias, márgenes de rentabilidad y
+                  volumen de ventas.
+                </p>
+                <p class="project-text" style="margin-top: 0.75rem">
+                  Se desarrolló un dashboard interactivo estructurado en dos
+                  vistas: un Overview ejecutivo, orientado a proporcionar una
+                  visión general del negocio, y una vista de Análisis
+                  detallado, diseñada para profundizar en el desempeño por
+                  categoría de producto, segmento de cliente, país y región.
+                </p>
+                <p class="project-text" style="margin-top: 0.75rem">
+                  Se incorporaron visualizaciones, filtros e interacciones para
+                  facilitar la exploración dinámica de la información y
+                  permitir comparaciones entre los años 2024 y 2025.
+                  Adicionalmente, se utilizó el modelo de narrativa SQCA para
+                  organizar los hallazgos y comunicar resultados desde una
+                  perspectiva estratégica.
+                </p>
+                <p class="project-text" style="margin-top: 0.75rem">
+                  El proyecto se enfocó en el uso de herramientas de Business
+                  Intelligence para transformar datos transaccionales en
+                  información visual que facilite la interpretación del
+                  desempeño comercial y la toma de decisiones.
+                </p>
+              </div>
+
+              <div>
+                <p class="project-section-label">Conclusiones principales</p>
+                <ul class="project-bullets" role="list">
+                  <li>
+                    Evaluación del desempeño comercial mediante indicadores de
+                    ingresos, costos, rentabilidad y volumen de ventas.
+                  </li>
+                  <li>
+                    Identificación de diferencias en el comportamiento
+                    comercial entre categorías de productos, segmentos de
+                    clientes y ubicaciones geográficas.
+                  </li>
+                  <li>
+                    Desarrollo de una herramienta interactiva para facilitar
+                    el seguimiento de indicadores y la identificación de
+                    oportunidades de mejora comercial.
+                  </li>
+                </ul>
+              </div>
+
+              <div class="project-actions">
+                <a
+                  href="https://github.com/sofileguizamon14/Proyecto-9-Dashboard-de-desempeno-comercial"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-project btn-project-primary"
+                  aria-label="Ver repositorio del proyecto en GitHub"
+                >
+                  <i class="fa-brands fa-github" aria-hidden="true"></i>
+                  Ver repositorio
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ======================================================
+             PROYECTO 10: Estrategia comercial de Andes Capital Real Estate
+        ====================================================== -->
+          <article
+            class="project-card reveal reveal-delay-3"
+            aria-label="Proyecto: Estrategia comercial de Andes Capital Real Estate"
+          >
+            <div class="project-header">
+              <img
+                src="captura_proyecto_10.png"
+                alt="Captura del proyecto Estrategia comercial de Andes Capital Real Estate"
+              />
+            </div>
+
+            <div class="project-body">
+              <div
+                class="project-stack"
+                role="list"
+                aria-label="Herramientas y conocimientos"
+              >
+                <span class="stack-badge" role="listitem">Power BI / Tableau</span>
+                <span class="stack-badge" role="listitem"
+                  >Modelado dimensional</span
+                >
+                <span class="stack-badge" role="listitem"
+                  >Medidas analíticas</span
+                >
+                <span class="stack-badge" role="listitem"
+                  >Inteligencia de tiempo</span
+                >
+                <span class="stack-badge" role="listitem"
+                  >Análisis de cohortes</span
+                >
+                <span class="stack-badge" role="listitem">Visualización</span>
+              </div>
+
+              <h3 class="project-title">
+                Estrategia comercial de Andes Capital Real Estate
+              </h3>
+
+              <div>
+                <p class="project-section-label">Dashboard</p>
+                <p class="project-text">
+                  Dashboard de análisis comercial inmobiliario
+                </p>
+              </div>
+
+              <div>
+                <p class="project-section-label">Contexto</p>
+                <p class="project-text">
+                  Andes Capital Real Estate necesita comprender mejor su
+                  desempeño comercial a partir de la información de ventas,
+                  clientes y propiedades. El proyecto consiste en transformar
+                  los datos transaccionales en un dashboard interactivo que
+                  facilite el seguimiento de indicadores y la identificación
+                  de oportunidades de negocio.
+                </p>
+              </div>
+
+              <div>
+                <p class="project-section-label">Análisis realizado</p>
+                <ul class="project-bullets" role="list">
+                  <li>
+                    <strong>Fuentes de datos:</strong> tabla de ventas,
+                    dimensión de clientes y dimensión de propiedades.
+                  </li>
+                  <li>
+                    <strong>Preparación:</strong> validación de datos, revisión
+                    de duplicados y valores nulos.
+                  </li>
+                  <li>
+                    <strong>Modelado:</strong> construcción de un esquema
+                    estrella y creación de una tabla calendario.
+                  </li>
+                  <li>
+                    <strong>Análisis comercial:</strong> ingresos, ventas,
+                    comisiones, tipos de propiedades y segmentos de clientes.
+                  </li>
+                  <li>
+                    <strong>Análisis temporal:</strong> tendencias,
+                    comparaciones año contra año e indicadores YTD y MTD.
+                  </li>
+                  <li>
+                    <strong>Análisis de clientes:</strong> evaluación de la
+                    recompra mediante cohortes.
+                  </li>
+                  <li>
+                    <strong>Visualización:</strong> desarrollo de un dashboard
+                    interactivo para el análisis ejecutivo y comercial.
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <p class="project-section-label">Conclusiones principales</p>
+                <p class="project-text">
+                  El dashboard permitirá identificar los principales factores
+                  que contribuyen al desempeño comercial, evaluar la evolución
+                  de los ingresos y comprender el comportamiento de compra de
+                  los clientes.
+                </p>
+                <p class="project-text" style="margin-top: 0.75rem">
+                  Los hallazgos y recomendaciones específicas se incorporarán
+                  una vez finalizado el análisis de los datos.
+                </p>
+              </div>
+
+              <div class="project-actions">
+                <a
+                  href="https://github.com/sofileguizamon14/Proyecto-10-Estrategia-comercial-de-Andes-Capital-Real-Estate"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-project btn-project-primary"
+                  aria-label="Ver repositorio del proyecto en GitHub"
+                >
+                  <i class="fa-brands fa-github" aria-hidden="true"></i>
+                  Ver repositorio
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ======================================================
+             PROYECTO FINAL: RappiPlus: De datos a decisiones de negocio
+        ====================================================== -->
+          <article
+            class="project-card reveal reveal-delay-1"
+            aria-label="Proyecto final: RappiPlus: De datos a decisiones de negocio"
+          >
+            <div class="project-header">
+              <img
+                src="captura_proyecto_11.png"
+                alt="Captura del proyecto RappiPlus: De datos a decisiones de negocio"
+              />
+            </div>
+
+            <div class="project-body">
+              <div
+                class="project-stack"
+                role="list"
+                aria-label="Herramientas utilizadas"
+              >
+                <span class="stack-badge" role="listitem">Python</span>
+                <span class="stack-badge" role="listitem">Pandas</span>
+                <span class="stack-badge" role="listitem">NumPy</span>
+                <span class="stack-badge" role="listitem">Matplotlib</span>
+                <span class="stack-badge" role="listitem">Seaborn</span>
+                <span class="stack-badge" role="listitem">SQL</span>
+                <span class="stack-badge" role="listitem">Jupyter Notebook</span>
+                <span class="stack-badge" role="listitem">Power BI</span>
+              </div>
+
+              <h3 class="project-title">
+                RappiPlus: De datos a decisiones de negocio
+              </h3>
+
+              <div>
+                <p class="project-section-label">Proyecto</p>
+                <p class="project-text">
+                  Análisis integral del desempeño comercial y comportamiento
+                  de usuarios
+                </p>
+              </div>
+
+              <div>
+                <p class="project-section-label">Contexto</p>
+                <p class="project-text">
+                  RappiPlus necesitaba evaluar si su servicio de suscripción
+                  estaba cumpliendo sus objetivos comerciales, identificar
+                  oportunidades de mejora en el proceso de compra y comprender
+                  el comportamiento de sus usuarios.
+                </p>
+                <p class="project-text" style="margin-top: 0.75rem">
+                  El proyecto consistió en analizar diferentes fuentes de datos
+                  para transformar información transaccional y de
+                  comportamiento en indicadores útiles para la toma de
+                  decisiones.
+                </p>
+              </div>
+
+              <div>
+                <p class="project-section-label">Análisis realizado</p>
+                <ul class="project-bullets" role="list">
+                  <li>
+                    <strong>Calidad de datos:</strong> limpieza, validación de
+                    registros, tratamiento de duplicados, valores nulos y datos
+                    atípicos con Python. Se obtuvo un dataset final de 24.940
+                    registros de pedidos.
+                  </li>
+                  <li>
+                    <strong>Rentabilidad:</strong> cálculo de ingresos, costos
+                    y ganancias a partir de los pedidos y el catálogo de
+                    productos.
+                  </li>
+                  <li>
+                    <strong>Funnel de conversión:</strong> consultas SQL para
+                    analizar el recorrido de los usuarios e identificar puntos
+                    de abandono.
+                  </li>
+                  <li>
+                    <strong>Retención:</strong> análisis de cohortes mediante
+                    SQL para estudiar la actividad de los usuarios después de
+                    su registro.
+                  </li>
+                  <li>
+                    <strong>Experimentación A/B:</strong> comparación de las
+                    tasas de conversión entre los grupos de control y
+                    tratamiento, con evaluación estadística de los resultados.
+                  </li>
+                  <li>
+                    <strong>Dashboard:</strong> integración de los datos
+                    limpios y construcción de indicadores y visualizaciones en
+                    Power BI.
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <p class="project-section-label">Resultados destacados</p>
+                <ul class="project-bullets" role="list">
+                  <li>
+                    Se identificaron y trataron inconsistencias en los datos
+                    antes de realizar los análisis.
+                  </li>
+                  <li>
+                    Se construyó un funnel de seis etapas para evaluar la
+                    conversión de usuarios.
+                  </li>
+                  <li>
+                    Se analizaron 8.000 usuarios y 32.000 registros de actividad
+                    para estudiar la retención.
+                  </li>
+                  <li>
+                    En el experimento A/B, el grupo de tratamiento obtuvo una
+                    conversión descriptiva del 16,29 %, frente al 15,69 % del
+                    grupo de control.
+                  </li>
+                  <li>
+                    Se integraron los resultados del análisis en un dashboard
+                    para facilitar el seguimiento de indicadores comerciales.
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <p class="project-section-label">Conclusión</p>
+                <p class="project-text">
+                  Este proyecto permitió desarrollar un flujo de trabajo de
+                  análisis de datos de principio a fin, combinando
+                  programación, consultas SQL, análisis estadístico y
+                  visualización.
+                </p>
+                <p class="project-text" style="margin-top: 0.75rem">
+                  La experiencia fortaleció habilidades para evaluar la
+                  calidad de la información, identificar patrones de
+                  comportamiento, analizar indicadores de negocio y comunicar
+                  resultados mediante herramientas de Business Intelligence.
+                </p>
+              </div>
+
+              <div class="project-actions">
+                <a
+                  href="https://github.com/sofileguizamon14/Proyecto-RappiPlus-De-datos-a-decisiones-de-negocio"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn-project btn-project-primary"
